@@ -1,6 +1,10 @@
 from docxtpl import DocxTemplate
 import os.path as op
 from pprint import pprint
+import filters
+import jinja2
+
+env = filters.install()
 
 DIR = "./abroad/"
 TARGET = "./target"
@@ -8,7 +12,7 @@ TARGET = "./target"
 TEMPLATES = ["perm-customs-template.docx"]
 
 country = {"abbrev": "КНР",
-           "org": {"name":"Яньтайский университет"}
+           "org": {"name": "Яньтайский университет"}
            }
 
 matter = {
@@ -21,7 +25,7 @@ matter = {
 # %%%%%%%%%%%%%%%%%%%
 
 cherkashin = {
-    "name": "Черкашин Евгений Александрович",
+    "name": "Черкашину Евгений Александрович",
     "degree": "канд. техн. наук",
     "position": "с.н.с."
 }
@@ -72,7 +76,7 @@ def render(template, context=data, base=None):
     doc = DocxTemplate(template)
     # context = {'company_name': "World company"}
     pprint(context)
-    doc.render(context)
+    doc.render(context, env)
     n = base.replace(".docx", "").replace("-template",
                                               "").replace("template", "")
     n = "{}{}.docx".format(data.get("prefix", ""), n)
