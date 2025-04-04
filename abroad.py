@@ -32,6 +32,36 @@ matter = {
     "figures": "     "
 }
 
+bychkov_present = {
+    "type": "презентация",
+    "title": "Technologies for digital monitoring and forecasting of the ecological situation of the Baikal natural territory",
+    "country": country,
+    "vizit_aim": "с целью определения плана дальнейшего сотрудничества",
+    "project": base_4dep,
+    "pages": "23",
+    "figures": "23"
+}
+
+cherkashin_present = {
+    "type": "презентация",
+    "title": "Warehousing and processing analytical, geological, geochemical and biological data",
+    "country": country,
+    "vizit_aim": "с целью определения плана дальнейшего сотрудничества",
+    "project": base_4dep,
+    "pages": "25",
+    "figures": "25"
+}
+
+cherkashina_present = {
+    "type": "презентация",
+    "title": "Application of environment data for mathematical modeling of natural processes: staged report",
+    "country": country,
+    "vizit_aim": "с целью определения плана дальнейшего сотрудничества",
+    "project": base_4dep,
+    "pages": "15",
+    "figures": "15"
+}
+
 bychkov = {
     "name": "Бычков Игорь Вячеславович",
     "nameiof": "Игорь Вячеславович Бычков",
@@ -93,6 +123,7 @@ lab42 = {
 
 cherkashin = {
     "name": "Черкашин Евгений Александрович",
+    "abbrev": "Черкашин Е.А.",
     "abbriof": "Е.А. Черкашин",
     "degree": "канд. техн. наук",
     "position": "с.н.с.",
@@ -126,7 +157,7 @@ pat = {"head": fereferov}
 commission = {"head": feoktistov, "inspector": zelenova, "pat": pat}
 
 
-data = {
+data_example = {
     "whom": cherkashin,
     "org": org,
     "com": commission,
@@ -138,8 +169,48 @@ data = {
     "prefix": "cherk-",
 }
 
+matters = [
+    {
+        "whom": cherkashin,
+        "org": org,
+        "com": commission,
+        "expert": yurin,
+        "matter": bychkov_present,
+        "author": bychkov,
+        "country": country,
+        "lab": lab41,
+        "prefix": "iv-",
+    },
+    {
+        "whom": cherkashin,
+        "org": org,
+        "com": commission,
+        "expert": yurin,
+        "matter": cherkashin_present,
+        "author": cherkashin,
+        "country": country,
+        "lab": lab41,
+        "prefix": "ea-",
+    },
+    {
+        "whom": cherkashin,
+        "org": org,
+        "com": commission,
+        "expert": yurin,
+        "matter": cherkashina_present,
+        "author": cherkashin,
+        "country": country,
+        "lab": lab41,
+        "prefix": "tyu-",
+    },
+]
 
-def render(template, context=data, base=None):
+
+
+
+def render(template, context=None, base=None):
+    if context is None:
+        raise ValueError("please, support a context")
     if base is None:
         base = template
     doc = DocxTemplate(template)
@@ -148,7 +219,7 @@ def render(template, context=data, base=None):
     doc.render(context, env)
     n = base.replace(".docx", "").replace("-template",
                                           "").replace("template", "")
-    n = "{}{}.docx".format(data.get("prefix", ""), n)
+    n = "{}{}.docx".format(context.get("prefix", ""), n)
     target = op.join(TARGET, n)
     doc.save(target)
 
@@ -156,4 +227,5 @@ def render(template, context=data, base=None):
 if __name__ == "__main__":
     for template in TEMPLATES:
         t = op.join(DIR, template)
-        render(t, data, base=template)
+        for d in matters:
+            render(t, context=d, base=template)
