@@ -2,7 +2,6 @@ from docxtpl import DocxTemplate
 import os.path as op
 from pprint import pprint
 import filters
-import jinja2
 
 env = filters.install()
 
@@ -11,12 +10,14 @@ TARGET = "./target"
 
 TEMPLATES = ["perm-customs-template.docx"]
 
-country = {"abbrev": "КНР",
-           "org": {
-               "name": "Яньтайский университет",
-               "city": "Яньтай",
-           }
-           }
+china = {"abbrev": "КНР",
+         "org": {
+             "name": "Яньтайский университет",
+             "city": "Яньтай",
+         }
+}
+
+country = china
 
 base_4dep = {
     "name": "Базовый проект отделения 4"
@@ -50,6 +51,16 @@ cherkashin_present = {
     "project": base_4dep,
     "pages": "25",
     "figures": "25"
+}
+
+fedorov_present = {
+    "type": "презентация",
+    "title": "Сlassification of SENTINEL-2 image series based on neural networks",
+    "country": country,
+    "vizit_aim": "с целью определения плана дальнейшего сотрудничества",
+    "project": base_4dep,
+    "pages": "27",
+    "figures": "27"
 }
 
 cherkashina_present = {
@@ -150,6 +161,16 @@ yurin = {
     "lab": lab42
 }
 
+fedorov = {
+    "name": "Федоров Роман Константинович",
+    "nameiof": "Роман Константинович Федоров",
+    "abbrev": "Федоров Р.К.",
+    "abbriof": "Р.К. Федоров",
+    "degree": "доктор техн. наук",
+    "position": "зав. лаб.",
+    "lab": lab41
+}
+
 zelenova = {"abbriof": "З.Ф. Зеленова"}
 
 pat = {"head": fereferov}
@@ -170,43 +191,51 @@ data_example = {
 }
 
 matters = [
+    # {
+    #     "whom": cherkashin,
+    #     "org": org,
+    #     "com": commission,
+    #     "expert": yurin,
+    #     "matter": bychkov_present,
+    #     "author": bychkov,
+    #     "country": country,
+    #     "lab": lab41,
+    #     "prefix": "iv-",
+    # },
+    # {
+    #     "whom": cherkashin,
+    #     "org": org,
+    #     "com": commission,
+    #     "expert": yurin,
+    #     "matter": cherkashin_present,
+    #     "author": cherkashin,
+    #     "country": country,
+    #     "lab": lab41,
+    #     "prefix": "ea-",
+    # },
+    # {
+    #     "whom": cherkashin,
+    #     "org": org,
+    #     "com": commission,
+    #     "expert": yurin,
+    #     "matter": cherkashina_present,
+    #     "author": cherkashin,
+    #     "country": country,
+    #     "lab": lab41,
+    #     "prefix": "tyu-",
+    # },
     {
-        "whom": cherkashin,
+        "whom": fedorov,
         "org": org,
         "com": commission,
         "expert": yurin,
-        "matter": bychkov_present,
-        "author": bychkov,
-        "country": country,
+        "matter": fedorov_present,
+        "author": fedorov,
+        "country": china,
         "lab": lab41,
-        "prefix": "iv-",
-    },
-    {
-        "whom": cherkashin,
-        "org": org,
-        "com": commission,
-        "expert": yurin,
-        "matter": cherkashin_present,
-        "author": cherkashin,
-        "country": country,
-        "lab": lab41,
-        "prefix": "ea-",
-    },
-    {
-        "whom": cherkashin,
-        "org": org,
-        "com": commission,
-        "expert": yurin,
-        "matter": cherkashina_present,
-        "author": cherkashin,
-        "country": country,
-        "lab": lab41,
-        "prefix": "tyu-",
+        "prefix": "frk-",
     },
 ]
-
-
-
 
 def render(template, context=None, base=None):
     if context is None:
