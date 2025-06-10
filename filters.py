@@ -60,6 +60,9 @@ def declination(value, gender, name=False, first=False, all=True, until=None):
     return join(result)
 
 
+def firstup(value):
+    return "^"+value
+
 def norm_form(value):
     words = split(value)
     return join([morph.parse(w)[0].normal_form for w in words])
@@ -69,4 +72,5 @@ def install():
     env = jinja2.Environment()
     env.filters['norm_form'] = norm_form
     env.filters['decl'] = declination
+    env.filters['fup'] = firstup
     return env
