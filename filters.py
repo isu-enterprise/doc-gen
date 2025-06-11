@@ -41,6 +41,7 @@ def infl(word, inflect, name=False):
 
 def declination(value, gender, name=False, first=False, all=True, until=None):
     words = split(value)
+    print(value, gender, name, first, all, until)
     if first:
         f = infl(words[0], gender, name=name)
         rest = words[1:]
@@ -61,7 +62,10 @@ def declination(value, gender, name=False, first=False, all=True, until=None):
 
 
 def firstup(value):
-    return "^"+value
+    if len(value)==0:
+        return value
+    first = value[0]
+    return first.upper()+value[1:]
 
 def norm_form(value):
     words = split(value)
