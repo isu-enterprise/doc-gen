@@ -1,4 +1,4 @@
-from docxtpl import DocxTemplate
+from docform import DocxTemplate
 import os.path as op
 from pprint import pprint
 import filters
